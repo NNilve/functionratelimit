@@ -67,11 +67,9 @@ end
 Players.PlayerAdded:Connect(SetupPlayer)
 Players.PlayerRemoving:Connect(RemovePlayer)
 
-if script:GetAttribute("debugmode") then
-	_G.FunctionRateLimit = {
-		CallTimeBuffers = {}
-	}
-end
+const DEBUG = if script:GetAttribute("debugmode") then {
+	CallTimeBuffers = {}
+} else nil
 
 function FunctionRateLimit.Ratelimited<T..., R...>(
 	fn: (Player, T...) -> (R...), -- the function to rate limit
@@ -95,11 +93,15 @@ function FunctionRateLimit.Ratelimited<T..., R...>(
 		return RunRateLimit(fn, onRateLimited, player, playerCallTimeBuffers, limitPolicy_MaxCalls, limitPolicy_ResetTime, ...)
 	end
 
-	if script:GetAttribute("debugmode") then
-		_G.FunctionRateLimit.CallTimeBuffers[callback] = playerCallTimeBuffers
+	if DEBUG then
+		DEBUG.CallTimeBuffers[callback] = playerCallTimeBuffers
 	end
 
 	return callback
+end
+
+function FunctionRateLimit._GetDebug()
+	return DEBUG
 end
 
 
