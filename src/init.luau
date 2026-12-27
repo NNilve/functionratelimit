@@ -54,7 +54,11 @@ end
 -- setup buffers (when player joins, or a new rate limited function is created)
 const function SetupPlayer(player: Player)
 	for _, info in ipairs(RatelimitFunctionInfo) do
-		info[player] = buffer.create(info.RateLimitPolicy.MaxCalls * 8 + 2)
+		const newbuffer = buffer.create(info.RateLimitPolicy.MaxCalls * 8 + 2)
+		for i = 1, info.RateLimitPolicy.MaxCalls do
+			buffer.writef64(newbuffer, (i - 1) * 8, -math.huge)
+		end
+		info[player] = newbuffer
 	end
 end
 -- clear player references (when player leaves)
