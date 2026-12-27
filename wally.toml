@@ -8,6 +8,6 @@ version = "0.1.0"
 license = "MIT"
 realm = "server"
 registry = "https://github.com/UpliftGames/wally-index"
-repository = "(repository)"
+repository = "https://github.com/NNilve/functionratelimit"
 exclude = [".vscode", "README.md", "rokit.toml", "selene.toml"]
 [dependencies]
