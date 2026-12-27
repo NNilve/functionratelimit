@@ -1,5 +1,5 @@
 [package]
-name = "nnilve/fnratelimiter"
+name = "nnilve/functionratelimit"
 description = """
 Simple and Optimized rate limiting module
 No AI was used when creating this module!
