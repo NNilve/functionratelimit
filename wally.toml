@@ -1,0 +1,13 @@
+[package]
+name = "nnilve/fnratelimiter"
+description = """
+Simple and Optimized rate limiting module
+No AI was used when creating this module!
+"""
+version = "0.1.0"
+license = "MIT"
+realm = "server"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "(repository)"
+exclude = [".vscode", "README.md", "rokit.toml", "selene.toml"]
+[dependencies]
