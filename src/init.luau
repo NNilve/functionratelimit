@@ -85,7 +85,7 @@ function FunctionRateLimit.Ratelimited<T..., R...>(
 		--[Player] = buffer with size of (MaxCalls * 8 + 2)
 	}
 	const limitPolicy_MaxCalls = if limitPolicy == nil then DEFAULT_POLICY.MaxCalls else limitPolicy.MaxCalls
-	const limitPolicy_ResetTime = if limitPolicy == nil then DEFAULT_POLICY.MaxCalls else limitPolicy.MaxCalls
+	const limitPolicy_ResetTime = if limitPolicy == nil then DEFAULT_POLICY.ResetTime else limitPolicy.ResetTime
 
 	table.insert(RatelimitFunctionInfo, playerCallTimeBuffers)
 
