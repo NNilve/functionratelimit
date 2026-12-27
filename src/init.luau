@@ -1,6 +1,5 @@
 --!strict
 const Players = game:GetService("Players")
-
 const FunctionRateLimit = {}
 
 export type RateLimitPolicy = {
@@ -68,6 +67,12 @@ end
 Players.PlayerAdded:Connect(SetupPlayer)
 Players.PlayerRemoving:Connect(RemovePlayer)
 
+if script:GetAttribute("debugmode") then
+	_G.FunctionRateLimit = {
+		CallTimeBuffers = {}
+	}
+end
+
 function FunctionRateLimit.Ratelimited<T..., R...>(
 	fn: (Player, T...) -> (R...), -- the function to rate limit
 	onRateLimited: (Player, T...) -> R..., -- calls and returns THIS instead when rate limited
@@ -86,9 +91,15 @@ function FunctionRateLimit.Ratelimited<T..., R...>(
 		task.defer(SetupPlayer, player)
 	end
 	
-	return function(player: Player, ...: T...): (R...)
+	const function callback(player: Player, ...: T...): (R...)
 		return RunRateLimit(fn, onRateLimited, player, playerCallTimeBuffers, limitPolicy_MaxCalls, limitPolicy_ResetTime, ...)
 	end
+
+	if script:GetAttribute("debugmode") then
+		_G.FunctionRateLimit.CallTimeBuffers[callback] = playerCallTimeBuffers
+	end
+
+	return callback
 end
 
 
